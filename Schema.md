@@ -64,7 +64,7 @@ Or you use AW for it (text file outside of code):
 accessible method net/minecraft/world/entity/player/Player crit (Lnet/minecraft/world/entity/Entity;)V
 ```
 
-This leads to significant code redundancy, as signatures must be manually duplicated across string descriptors (in annotations and AW) and Java code (in injection parameters, `@Shadow`, and `@Invoker` methods). Maintaining this is highly inefficient: a single change to the crit method signature in a future Minecraft update would require manual updates in multiple locations, making the codebase fragile and difficult to refactor.
+This triggers a "redundancy cycle" where you manually duplicate the signature across `@Inject`, injection parameters, `@At` targets, `@WrapOperation` logic, `original.call` arguments, `@Shadow` methods, `@Invoker` methods, and external files—effectively turning software engineering into error-prone manual data entry. Maintaining this is highly inefficient: a single change to the crit method signature in a future Minecraft update would require manual updates in multiple locations, making the codebase fragile and difficult to refactor.
 
 ### Solution
 

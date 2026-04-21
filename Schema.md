@@ -49,7 +49,7 @@ Then you want to call this method and use `@Shadow`:
 public abstract void crit(Entity entity);
 ```
 
-And finally, if you need to call this method from outside the mixin and it is private, then you create an accessor Mixin with `@Invoker`:
+And finally, if you need to call this method from outside the mixin and it is private, then you create an separate class with `@Invoker`:
 
 ```java
 @Mixin(Player.class)
@@ -59,7 +59,7 @@ interface PlayerAccessor {
 }
 ```
 
-Or you use AW for it:
+Or you use AW for it (text file outside of code):
 ```
 accessible method net/minecraft/world/entity/player/Player crit (Lnet/minecraft/world/entity/Entity;)V
 ```

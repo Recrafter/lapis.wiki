@@ -23,4 +23,4 @@ In this wiki, I’ll explain how to use Lapis, show what it generates, and **exp
 
 _Examples in this wiki are based on Minecraft 26.1.2 using official mappings._
 
->>> **Next:** [**Schema**](https://github.com/Recrafter/lapis/wiki/Schema)
+> **Next:** [**Schema**](https://github.com/Recrafter/lapis/wiki/Schema)

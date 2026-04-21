@@ -13,7 +13,74 @@ val crit = Player::crit
 If the method is overloaded, then we need to clarify which one we mean. For this purpose, Kotlin provides us [function types](https://kotlinlang.org/docs/lambdas.html#function-types):
 
 ```kotlin
-val crit: Player.(attackedEntity: Entity) -> Unit = Player::crit
+val crit: Player.(victim: Entity) -> Unit = Player::crit
 ```
 
 By using both features together on a consistent basis, we force the compiler to check that the `crit` is actually non-static method, exists in the `Player` class, takes single parameter of type `Entity`, and returns `void`. Naming function type parameters is optional, but it's a good idea to have a "cheat sheet" for future (what if later you forget that the `entity` mean?). Also, parameter names are not checked for matching, so you can change the name from your mappings to something you like better.
+
+Before we understand how we can use these references, let's consider the scale of the problem of their absence.
+
+### Problem
+
+In standard mixins, you often need to write the same thing in several places. For example, first you want to inject into the head of the method:
+
+```java
+@Inject(
+    method = "Lnet/minecraft/world/entity/player/Player;crit(Lnet/minecraft/world/entity/Entity;)V",
+    at = @At(value = "HEAD")
+)
+private void doStuff(Entity entity, CallbackInfo ci) {}
+```
+
+Then you will want to change the argument when calling it from another method:
+
+```java
+@WrapOperation(
+    method = "Lnet/minecraft/world/entity/player/Player;attackVisualEffects(Lnet/minecraft/world/entity/Entity;ZZZZF)V",
+    at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;crit(Lnet/minecraft/world/entity/Entity;)V")
+)
+private void doStuffAgain(Player instance, Entity entity, Operation<Void> original) {}
+```
+
+Then you want to call this method and use `@Shadow`:
+
+```java
+@Shadow
+public abstract void crit(Entity entity);
+```
+
+And finally, if you need to call this method from outside the mixin and it is private, then you create an accessor Mixin with `@Invoker`:
+
+```java
+@Mixin(Player.class)
+interface PlayerAccessor {
+    @Invoker("crit")
+    void crit(Entity entity);
+}
+```
+
+Or you use AW for it:
+```
+accessible method net/minecraft/world/entity/player/Player crit (Lnet/minecraft/world/entity/Entity;)V
+```
+
+As a result, we are forced to write the same thing in different places: descriptor strings in annotations and AW, as well as Java code in injection parameters, arguments when calling the original, the `@Shadow` and the `@Invoker`. But the `crit` method is the same. It's a nightmare!
+
+### Solution
+
+[Single Source of Truth](https://en.wikipedia.org/wiki/Single_source_of_truth)
+
+### Lapis.Method
+
+
+
+### Lapis.Constructor
+
+
+
+### Lapis.Field
+
+
+
+### Example
+

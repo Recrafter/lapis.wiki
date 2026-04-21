@@ -22,3 +22,5 @@ Key Principles:
 In this wiki, I’ll explain how to use Lapis, show what it generates, and **explain why certain decisions were made** during its design. I want to show you the "why" behind the architecture, not just the "how."
 
 _Examples in this wiki are based on Minecraft 26.1.2 using official mappings._
+
+>>> **Next:** [**Schema**](https://github.com/Recrafter/lapis/wiki/Schema)

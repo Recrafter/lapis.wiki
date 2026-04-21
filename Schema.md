@@ -64,7 +64,7 @@ Or you use AW for it:
 accessible method net/minecraft/world/entity/player/Player crit (Lnet/minecraft/world/entity/Entity;)V
 ```
 
-As a result, we are forced to write the same thing in different places: JVM descriptor strings in annotations and AW, and Java code in injection parameters, arguments when calling the original, and in the `@Shadow` and `@Invoker` methods. But the `crit` method is the same. Can you imagine how much routine work will need to be done if this method signature changes in the next version of the Minecraft? It's a nightmare!
+This leads to significant code redundancy, as signatures must be manually duplicated across string descriptors (in annotations and AW) and Java code (in injection parameters, `@Shadow`, and `@Invoker` methods). Maintaining this is highly inefficient: a single change to the crit method signature in a future Minecraft update would require manual updates in multiple locations, making the codebase fragile and difficult to refactor.
 
 ### Solution
 

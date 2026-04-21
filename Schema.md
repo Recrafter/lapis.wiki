@@ -42,7 +42,7 @@ Then you will want to change the argument when calling it from another method:
 private void doStuffAgain(Player instance, Entity entity, Operation<Void> original) {}
 ```
 
-Then you want to call this method and use `@Shadow`:
+Then you want to call this method directly in mixin and use `@Shadow`:
 
 ```java
 @Shadow

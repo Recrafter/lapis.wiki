@@ -24,5 +24,7 @@ In this wiki, I’ll explain how to use Lapis, show what it generates, and **exp
 _Examples in this wiki are based on Minecraft 26.1.2 using official mappings._
 
 <p align="right">
-  <b>Next: <a href="https://github.com/Recrafter/lapis/wiki/Schema">Schema</a></b>
+  <a href="https://github.com/Recrafter/lapis/wiki/Schema">
+    <img src="https://img.shields.io/static/v1?label=Next&message=Schema%20%E2%9E%94&color=7b61ff&style=for-the-badge" alt="Next: Schema">
+  </a>
 </p>

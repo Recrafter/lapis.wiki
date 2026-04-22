@@ -64,9 +64,11 @@ Or you use AW for it (text file outside of code):
 accessible method net/minecraft/world/entity/player/Player crit (Lnet/minecraft/world/entity/Entity;)V
 ```
 
-This triggers a "redundancy cycle" where you manually duplicate the signature across `@Inject`, injection parameters, `@At` targets, `@WrapOperation` logic, `original.call` arguments, `@Shadow` methods, `@Invoker` methods, and external files—effectively turning modding into error-prone manual data entry. Maintaining this is highly inefficient: a single change to the crit method signature in a future Minecraft update would require manual updates in multiple locations, making the codebase fragile and difficult to refactor.
+This triggers a "redundancy cycle" where you manually duplicate the signature across injection parameters, `@At` targets, `original.call` arguments, `@Shadow` and `@Invoker` methods, and external files—effectively turning modding into error-prone manual data entry. Maintaining this is highly inefficient: a single change to the crit method signature in a future Minecraft update would require manual updates in multiple locations, making the codebase fragile and difficult to refactor.
 
 ### Solution
+
+
 
 [Single Source of Truth](https://en.wikipedia.org/wiki/Single_source_of_truth)
 

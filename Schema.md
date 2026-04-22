@@ -68,27 +68,17 @@ This triggers a "redundancy cycle" where you manually duplicate the signature ac
 
 ## Solution
 
-Callable references serve as a foundation for a Single Source of Truth, eliminating logic duplication by allowing a single definition to be referenced throughout the codebase. However, since annotations do not support callable references as parameters, they are encapsulated within classes to leverage supported class references instead.
+Callable references serve as a foundation for a Single Source of Truth (SSoT), eliminating logic duplication by allowing a single definition to be referenced throughout the codebase. Since annotations do not support callable references as parameters, they are encapsulated within classes to leverage supported class references instead. By wrapping a callable reference within a dedicated descriptor class, we can pass that class to an annotation, which natively supports it.
 
-### Lapis.Method
+### Descriptors
 
 ```kotlin
 abstract class Method<F : Function<*>>(callable: F)
-```
-
-### Lapis.Constructor
-
-```kotlin
 abstract class Constructor<F : Function<*>>(callable: F)
-```
-
-### Lapis.Field
-
-```kotlin
 abstract class Field<T>(callable: KProperty<T>)
 ```
 
-## Schema
+### Schema
 
 
 

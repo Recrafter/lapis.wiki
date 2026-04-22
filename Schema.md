@@ -68,14 +68,34 @@ This triggers a "redundancy cycle" where you manually duplicate the signature ac
 
 ## Solution
 
-Callable references serve as a foundation for a Single Source of Truth (SSoT), eliminating logic duplication by allowing a single definition to be referenced throughout the codebase. Since annotations do not support callable references as parameters, they are encapsulated within classes to leverage supported class references instead. By wrapping a callable reference within a dedicated descriptor class, we can pass that class to an annotation, which natively supports it.
+Callable references serve as a foundation for a Single Source of Truth (SSoT), eliminating logic duplication by allowing a single definition to be referenced throughout the codebase. This approach ensures that any changes to the logic are automatically propagated across the entire mod, including its DSL and internal systems.
 
 ### Descriptors
+
+Since annotations do not support callable references as parameters, they are encapsulated within classes to leverage supported class references instead. By wrapping a callable reference within a dedicated class, we can pass that class to an annotation, which natively supports it.
 
 ```kotlin
 abstract class Method<F : Function<*>>(callable: F)
 abstract class Constructor<F : Function<*>>(callable: F)
 abstract class Field<T>(callable: KProperty<T>)
+```
+
+Now, reference to the `crit` method will look like this:
+
+```kotlin
+object crit : Lapis.Method<Player.(Entity)-> Unit>(Player::crit)
+```
+
+For constructors, it will look similar:
+
+```kotlin
+object newInstance : Lapis.Constructor<(Identifier, Optional<Float>) -> SoundEvent>(::SoundEvent)
+```
+
+For fields, specify the type directly:
+
+```kotlin
+object noPhysics : Lapis.Field<Boolean>(Entity::noPhysics)
 ```
 
 ### Schema

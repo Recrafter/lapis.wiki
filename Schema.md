@@ -20,7 +20,7 @@ By using both features together, we force the compiler to check that the `crit` 
 
 Before we understand how we can use these references, let's consider the scale of the problem of their absence.
 
-### Problem
+## Problem
 
 In standard mixins, you often need to write the same thing in several places. For example, first you want to inject into the head of the method:
 
@@ -66,7 +66,7 @@ accessible method net/minecraft/world/entity/player/Player crit (Lnet/minecraft/
 
 This triggers a "redundancy cycle" where you manually duplicate the signature across injection parameters, `@At` targets, `original.call` arguments, `@Shadow` and `@Invoker` methods, and external files—effectively turning modding into error-prone manual data entry. Maintaining this is highly inefficient: a single change to the crit method signature in a future Minecraft update would require manual updates in multiple locations, making the codebase fragile and difficult to refactor.
 
-### Solution
+## Solution
 
 
 
@@ -84,5 +84,5 @@ This triggers a "redundancy cycle" where you manually duplicate the signature ac
 
 
 
-### Example
+## Example
 

@@ -102,10 +102,12 @@ object noPhysics : Lapis.Field<Boolean>(Entity::noPhysics)
 
 To keep descriptors organized and accessible, they should be grouped within a dedicated class marked with the `@Schema` annotation. This provides a centralized structure for the entire mod's logic.
 
+```kotlin
 @Schema(Player::class)
 object _Player {
     // descriptors here
 }
+```
 
 ## Example
 

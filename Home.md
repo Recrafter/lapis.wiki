@@ -25,6 +25,6 @@ _Examples in this wiki are based on Minecraft 26.1.2 using official mappings._
 
 <p align="right">
   <a href="https://github.com/Recrafter/lapis/wiki/Schema">
-    <img src="https://img.shields.io/static/v1?label=Next%3A&message=Schema%20%E2%9E%94&color=ff69b4&labelColor=ffffff&style=for-the-badge">
+    <img src="https://img.shields.io/static/v1?label=Next%3A&message=Schema%20%E2%9E%94&color=7b61ff&labelColor=ffffff&style=for-the-badge" alt="Next: Schema">
   </a>
 </p>

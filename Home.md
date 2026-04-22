@@ -6,7 +6,7 @@ If you need setup instructions, look [here](https://github.com/Recrafter/lapis#q
 
 ### Why Lapis?
 
-This project is for **beginners** in modding who find traditional Mixins difficult to understand, as well as for **experienced developers** who think that the annotations in standard mixins is legacy and are tired of writing the same boilerplate or updating multiple places after every Minecraft update.
+This project is for **beginners** in modding who find traditional Mixins difficult to understand, as well as for **experienced developers** who tired of writing the same boilerplate or updating multiple places after every Minecraft update.
 
 Instead of forcing you to manage complex bytecode transformers, Lapis operates on **Intent-Based Design**:
 - **You state your intention** (what you want to change), and Lapis already knows how to correctly find the instruction in the bytecode.

@@ -1,4 +1,4 @@
-## Welcome to the Lapis Wiki!
+# Welcome to the Lapis Wiki!
 
 **Lapis** is a KSP-powered engine for Minecraft modding that allows you to write Mixins in Kotlin with a declarative, high-level design, strong typing, and a type-safe DSL with compile-time validation.
 

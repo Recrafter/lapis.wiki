@@ -1,0 +1,1 @@
+> **Next:** [**Schema**](https://github.com/Recrafter/lapis/wiki/Schema)
